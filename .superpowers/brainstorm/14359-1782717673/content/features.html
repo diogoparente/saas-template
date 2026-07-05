@@ -1,0 +1,143 @@
+<h2>Feature Mapping — What Survives, What Changes, What's New</h2>
+<p class="subtitle">The pivot preserves most of the engine. Here's exactly what happens to every feature.</p>
+
+<div class="section">
+  <h3>Direct Carryover — Rename Only</h3>
+  <table style="width:100%;border-collapse:collapse;font-size:14px">
+    <tr style="border-bottom:1px solid var(--border);background:var(--success-bg,#dcfce7)">
+      <th style="text-align:left;padding:8px">Feature</th>
+      <th style="text-align:left;padding:8px">Current</th>
+      <th style="text-align:left;padding:8px">Becomes</th>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border)">
+      <td style="padding:8px">Template builder</td>
+      <td style="padding:8px">Streams with ordered steps</td>
+      <td style="padding:8px">Templates with ordered steps. Same step types: task, content, meeting, approval, form, automated action.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border)">
+      <td style="padding:8px">Step editor</td>
+      <td style="padding:8px">Type, day offset, assignee, approver, config</td>
+      <td style="padding:8px">Identical. Day offset = days from kickoff. Assignee/approver model unchanged.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border)">
+      <td style="padding:8px">Engagement creation</td>
+      <td style="padding:8px">3-step path wizard</td>
+      <td style="padding:8px">3-step wizard: select client → pick templates → review timeline. Same flow, different inputs.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border)">
+      <td style="padding:8px">Task management</td>
+      <td style="padding:8px">Path steps with status, skip, complete</td>
+      <td style="padding:8px">Tasks with same statuses. Start, mark done, skip. Reorder supported.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border)">
+      <td style="padding:8px">Dashboard</td>
+      <td style="padding:8px">Active paths, overdue steps, upcoming</td>
+      <td style="padding:8px">Active engagements, overdue tasks, upcoming kickoffs. Same metrics, different nouns.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border)">
+      <td style="padding:8px">Approvals</td>
+      <td style="padding:8px">Approver review flow</td>
+      <td style="padding:8px">Identical. Client implementation steps often need sign-off.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border)">
+      <td style="padding:8px">Nudge engine</td>
+      <td style="padding:8px">Email notifications + SSE</td>
+      <td style="padding:8px">Identical. Readiness, overdue, approaching deadline, approval requests. Cron job unchanged.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border)">
+      <td style="padding:8px">File uploads</td>
+      <td style="padding:8px">UploadThing attachments</td>
+      <td style="padding:8px">Identical. Clients upload docs, team attaches files to tasks.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border)">
+      <td style="padding:8px">Team invites</td>
+      <td style="padding:8px">Invitation system</td>
+      <td style="padding:8px">Identical. Invite team members to your organization.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border)">
+      <td style="padding:8px">i18n</td>
+      <td style="padding:8px">English + namespaces</td>
+      <td style="padding:8px">Retained. All strings remapped to new domain language.</td>
+    </tr>
+  </table>
+</div>
+
+<div class="section" style="margin-top:24px">
+  <h3>Removed or Reshaped</h3>
+  <table style="width:100%;border-collapse:collapse;font-size:14px">
+    <tr style="border-bottom:1px solid var(--border);background:var(--warning-bg,#fef3c7)">
+      <th style="text-align:left;padding:8px">Feature</th>
+      <th style="text-align:left;padding:8px">Current</th>
+      <th style="text-align:left;padding:8px">What Happens</th>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border)">
+      <td style="padding:8px">Hire details</td>
+      <td style="padding:8px">Name, email, job title, start date on path</td>
+      <td style="padding:8px">Replaced by Client selection. Engagement gets kickoff date instead of "start date." Job title removed.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border)">
+      <td style="padding:8px">isStarter flag</td>
+      <td style="padding:8px">Streams pre-selected for all new paths</td>
+      <td style="padding:8px">Removed. Templates are explicitly chosen per engagement. "Suggested templates" replaces it at the org level.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border)">
+      <td style="padding:8px">Group requirement</td>
+      <td style="padding:8px">Every stream belongs to a group</td>
+      <td style="padding:8px">Templates can be ungrouped. Teams are optional organizational labels.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border)">
+      <td style="padding:8px">My Path (new hire view)</td>
+      <td style="padding:8px">Employee sees own onboarding</td>
+      <td style="padding:8px">Becomes Client Portal. Same concept (view own stuff) but for client users. Different auth gate.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border)">
+      <td style="padding:8px">Job titles API</td>
+      <td style="padding:8px">Autocomplete for hire job title</td>
+      <td style="padding:8px">Removed. No longer relevant.</td>
+    </tr>
+  </table>
+</div>
+
+<div class="section" style="margin-top:24px">
+  <h3>Net New</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="card-body">
+        <h3>🏢 Client Management</h3>
+        <p>CRUD for client companies. Contact info, engagement history, status. List view with search. Detail page showing all engagements for that client.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <h3>🔐 Client Portal</h3>
+        <p>Client users log in and see a focused view of their implementation. Upcoming tasks, completed steps, files, and a timeline. Client role is locked to their own engagement.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <h3>📊 Implementation Dashboard</h3>
+        <p>Reframed for PMs: active engagements, overdue tasks across all clients, upcoming kickoffs this week, recently completed implementations. Portfolio-level view.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <h3>🏷️ Suggested Templates</h3>
+        <p>Org-level setting: mark templates as "suggested" so they appear first during engagement creation. Replaces isStarter without the auto-add behavior.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:24px">
+  <h3>Stays Exactly the Same</h3>
+  <div style="display:flex;gap:12px;flex-wrap:wrap">
+    <span style="background:var(--card-bg);border:1px solid var(--border);padding:8px 16px;border-radius:8px;font-size:14px">🔐 Auth (Better Auth)</span>
+    <span style="background:var(--card-bg);border:1px solid var(--border);padding:8px 16px;border-radius:8px;font-size:14px">📧 Email (Plunk)</span>
+    <span style="background:var(--card-bg);border:1px solid var(--border);padding:8px 16px;border-radius:8px;font-size:14px">📎 UploadThing</span>
+    <span style="background:var(--card-bg);border:1px solid var(--border);padding:8px 16px;border-radius:8px;font-size:14px">🔄 SSE (real-time)</span>
+    <span style="background:var(--card-bg);border:1px solid var(--border);padding:8px 16px;border-radius:8px;font-size:14px">⏰ Cron jobs</span>
+    <span style="background:var(--card-bg);border:1px solid var(--border);padding:8px 16px;border-radius:8px;font-size:14px">🌐 i18next</span>
+    <span style="background:var(--card-bg);border:1px solid var(--border);padding:8px 16px;border-radius:8px;font-size:14px">🎨 shadcn/ui + Tailwind</span>
+    <span style="background:var(--card-bg);border:1px solid var(--border);padding:8px 16px;border-radius:8px;font-size:14px">🗄️ Drizzle + PostgreSQL</span>
+  </div>
+</div>

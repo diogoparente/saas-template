@@ -1,0 +1,85 @@
+<h2>Migration Strategy — 3 Phases</h2>
+<p class="subtitle">How to execute the pivot without breaking everything. Each phase produces a working app.</p>
+
+<div class="section">
+  <h3>Phase 1 — Schema Migration (foundation)</h3>
+  <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:20px">
+    <div class="label" style="color:var(--primary)">Outcome: New schema deployed, old app still works, no feature changes yet</div>
+
+    <h4 style="margin-top:16px">DDL Changes</h4>
+    <ol style="line-height:2">
+      <li><strong>Rename tables</strong> via <code>ALTER TABLE RENAME</code>: stream → template, step → template_step, path → engagement, path_step → task, group → team, company → organization</li>
+      <li><strong>Rename columns</strong> to match: companyId → organizationId, streamId → templateId, pathId → engagementId, groupId → teamId</li>
+      <li><strong>Create client table</strong> with id, organizationId, name, contactName, contactEmail, createdAt, updatedAt</li>
+      <li><strong>Add clientId FK</strong> to engagement table</li>
+      <li><strong>Drop columns</strong>: path.jobTitle, stream.isStarter</li>
+      <li><strong>Make teamId optional</strong> on template (drop NOT NULL)</li>
+    </ol>
+
+    <h4 style="margin-top:16px">Code Changes</h4>
+    <ol style="line-height:2">
+      <li>Run <code>drizzle-kit generate</code> → produces migration</li>
+      <li>Run <code>drizzle-kit migrate</code> → applies to DB</li>
+      <li>Update schema.ts with new table/column names</li>
+      <li>Update all Drizzle queries to reference new names</li>
+      <li>Update API routes to use new table references</li>
+      <li>Update TypeScript types throughout</li>
+      <li>Verify: <code>npx tsc --noEmit</code> passes, dev server starts cleanly</li>
+    </ol>
+  </div>
+</div>
+
+<div class="section" style="margin-top:20px">
+  <h3>Phase 2 — UI & Feature Remap (user-facing)</h3>
+  <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:20px">
+    <div class="label" style="color:var(--primary)">Outcome: Product feels like client onboarding, not rebadged employee onboarding</div>
+
+    <ol style="line-height:2">
+      <li><strong>Rename all i18n keys</strong> and strings to new domain language</li>
+      <li><strong>Rebuild navigation</strong> — sidebar links, breadcrumbs, page titles</li>
+      <li><strong>Add Client CRUD</strong> — list page, detail page, create/edit forms</li>
+      <li><strong>Remap engagement creation wizard</strong>: pick client → pick templates → review timeline</li>
+      <li><strong>Convert "My Path" to Client Portal</strong> — client role, portal layout, separate nav</li>
+      <li><strong>Update dashboard</strong> to show PM-relevant metrics</li>
+      <li><strong>Remove job titles API</strong></li>
+      <li><strong>Add "suggested template" flag</strong> to template settings</li>
+      <li><strong>Update email templates</strong> (Plunk) to use client-facing language</li>
+    </ol>
+  </div>
+</div>
+
+<div class="section" style="margin-top:20px">
+  <h3>Phase 3 — Polish & Ship</h3>
+  <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:20px">
+    <div class="label" style="color:var(--primary)">Outcome: Production-ready product with new brand</div>
+
+    <ol style="line-height:2">
+      <li>Update auth hooks (role names: hr_admin → admin)</li>
+      <li>Update proxy.ts route protection for client portal routes</li>
+      <li>Update RBAC helper (requireHRAdmin → requireAdmin)</li>
+      <li>Finalize product name, update all branding</li>
+      <li>Full i18n pass for all namespaces</li>
+      <li>Test end-to-end: signup → create templates → add client → create engagement → client portal view → task completion → nudge emails</li>
+      <li>Remove dead code, unused components, deprecated API routes</li>
+      <li>Update CLAUDE.md / AGENTS.md to reflect new domain</li>
+    </ol>
+  </div>
+</div>
+
+<div class="section" style="margin-top:20px">
+  <h3>What We Don't Migrate (clean break)</h3>
+  <table style="width:100%;border-collapse:collapse;font-size:14px">
+    <tr style="border-bottom:1px solid var(--border)">
+      <td style="padding:8px;color:var(--muted)">Existing production data</td>
+      <td style="padding:8px">This is pre-launch — no real customer data. We can drop and recreate.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border)">
+      <td style="padding:8px;color:var(--muted)">Backwards compatibility</td>
+      <td style="padding:8px">No legacy API consumers. Breaking changes are fine.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border)">
+      <td style="padding:8px;color:var(--muted)">enboarder-clone name</td>
+      <td style="padding:8px">Repo and directory name updated to new product name.</td>
+    </tr>
+  </table>
+</div>

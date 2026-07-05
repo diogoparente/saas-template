@@ -1,0 +1,147 @@
+{
+  "app": {
+    "name": "teamdock"
+  },
+  "home": {
+    "hero": {
+      "headline": "Build your SaaS, faster.",
+      "body": "A production-ready starter template with authentication, multi-tenancy, email, and a polished design system — so you can focus on what makes your product unique.",
+      "ctaPrimary": "Get started",
+      "ctaSecondary": "Learn more"
+    },
+    "features": {
+      "heading": "Everything you need to ship",
+      "items": [
+        {
+          "title": "Authentication",
+          "body": "Better Auth with email/password, email verification, password reset, and invitation-based signup. Multi-tenant from day one."
+        },
+        {
+          "title": "Design System",
+          "body": "Tailwind CSS + shadcn/ui primitives with Fluent 2 tokens. Responsive layouts, dark mode, loading states, and accessible components."
+        },
+        {
+          "title": "Infrastructure",
+          "body": "Next.js 16 App Router, Drizzle ORM + PostgreSQL, TanStack Query, i18next, Plunk email, and UploadThing — wired and ready."
+        }
+      ]
+    },
+    "howItWorks": {
+      "heading": "Start building in minutes",
+      "steps": [
+        {
+          "title": "Clone the template",
+          "body": "Grab the repo and install dependencies. Everything is pre-configured and ready to run."
+        },
+        {
+          "title": "Configure your stack",
+          "body": "Set your environment variables for database, email, and file storage. One drizzle push and you're live."
+        },
+        {
+          "title": "Build your product",
+          "body": "Add your own pages, API routes, and business logic. The infrastructure is handled — focus on your features."
+        },
+        {
+          "title": "Invite your team",
+          "body": "Multi-tenancy and team invitations are built in. Start collaborating from day one."
+        }
+      ]
+    },
+    "cta": {
+      "heading": "Ready to start building?",
+      "body": "Set up your organization in under two minutes. No credit card required.",
+      "button": "Create your account"
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": {
+      "heading": "Welcome to teamdock",
+      "body": "This is your SaaS starter template. Add your own pages, API routes, and business logic here."
+    }
+  },
+  "nav": {
+    "sections": {
+      "main": "Main",
+      "workspace": "Workspace"
+    },
+    "dashboard": "Dashboard",
+    "settings": "Settings",
+    "logout": "Sign out"
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in",
+      "subtitle": "Enter your credentials to access your account",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "noAccount": "Don't have an account?",
+      "signUpLink": "Create one",
+      "signUp": "Sign up",
+      "error": {
+        "invalidCredentials": "Invalid email or password",
+        "generic": "An error occurred. Please try again."
+      }
+    },
+    "signup": {
+      "title": "Create your account",
+      "subtitle": "Set up your organization and admin account",
+      "companyName": "Organization name",
+      "name": "Your name",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create account",
+      "hasAccount": "Already have an account?",
+      "signInLink": "Sign in",
+      "verificationSent": "Check your email — we sent a verification link to {{email}}",
+      "error": {
+        "emailTaken": "This email is already in use",
+        "generic": "An error occurred. Please try again."
+      }
+    },
+    "forgotPassword": {
+      "title": "Reset your password",
+      "email": "Email",
+      "submit": "Send reset link",
+      "sending": "Sending...",
+      "sentTitle": "Check your email",
+      "sentMessage": "If an account exists for {{email}}, we sent a reset link.",
+      "backToSignIn": "Back to sign in"
+    },
+    "resetPassword": {
+      "title": "Set a new password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm password",
+      "submit": "Reset password",
+      "resetting": "Resetting...",
+      "success": "Password reset successfully",
+      "invalidToken": "Invalid or expired reset link",
+      "invalidTokenMessage": "Please request a new password reset from the sign-in page.",
+      "passwordMinLength": "Password must be at least 8 characters",
+      "passwordMismatch": "Passwords do not match"
+    },
+    "validation": {
+      "companyRequired": "Organization name is required",
+      "nameRequired": "Name is required",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Please enter a valid email",
+      "passwordRequired": "Password is required",
+      "passwordMinLength": "Password must be at least 8 characters"
+    },
+    "invitation": {
+      "accepted": "You've been invited to join {{companyName}} as a {{role}}",
+      "emailPlaceholder": "colleague@company.com",
+      "sendInvite": "Send invite",
+      "sending": "Sending...",
+      "pending": "Pending",
+      "acceptedStatus": "Accepted",
+      "expired": "Expired"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "organization": "Organization",
+    "comingSoon": "Additional settings will be available in a future update."
+  }
+}

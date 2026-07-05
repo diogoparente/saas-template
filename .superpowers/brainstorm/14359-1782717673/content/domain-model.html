@@ -1,0 +1,95 @@
+<h2>Domain Model — Employee Onboarding → Client Onboarding</h2>
+<p class="subtitle">Approach B: Schema-Aware Remap. Entities renamed and reshaped, new Client entity introduced.</p>
+
+<div class="section">
+  <h3>Entity Mapping</h3>
+  <div style="display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:center; margin-bottom:24px">
+    <div style="background:var(--warning-bg,#fef3c7);border:1px solid var(--warning-border,#f59e0b);border-radius:8px;padding:12px">
+      <div class="label">CURRENT</div>
+      <div style="font-weight:600">Company</div>
+      <div style="font-weight:600">Group</div>
+      <div style="font-weight:600">Stream</div>
+      <div style="font-weight:600">Step</div>
+      <div style="font-weight:600">Path</div>
+      <div style="font-weight:600">PathStep</div>
+      <div style="font-weight:600;color:var(--muted,#94a3b8)">—</div>
+      <div style="font-weight:600">Invitation</div>
+      <div style="font-weight:600">Notification</div>
+    </div>
+    <div style="font-size:24px;color:var(--primary);text-align:center">
+      →<br>→<br>→<br>→<br>→<br>→<br>→<br>→<br>→
+    </div>
+    <div style="background:var(--success-bg,#dcfce7);border:1px solid var(--success-border,#22c55e);border-radius:8px;padding:12px">
+      <div class="label">NEW</div>
+      <div style="font-weight:600">Organization</div>
+      <div style="font-weight:600">Team <span style="color:var(--muted);font-weight:400">(optional)</span></div>
+      <div style="font-weight:600">Template</div>
+      <div style="font-weight:600">Template Step</div>
+      <div style="font-weight:600">Engagement</div>
+      <div style="font-weight:600">Task</div>
+      <div style="font-weight:600;color:#22c55e">Client ✦new</div>
+      <div style="font-weight:600">Invitation</div>
+      <div style="font-weight:600">Notification</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Entity Relationship Diagram</h3>
+  <div style="background:var(--card-bg,#f8fafc);border:1px solid var(--border);border-radius:12px;padding:20px">
+    <pre style="font-size:14px;line-height:1.6;margin:0;font-family:monospace">
+Organization (tenant)
+  ├── Team (functional group)
+  │     └── Template (reusable playbook)
+  │           └── Template Step (ordered tasks)
+  ├── Client (company being onboarded)
+  │     └── Engagement (their implementation)
+  │           └── Task (instantiated from template steps)
+  ├── User (via join table)
+  └── Invitation (team invites)
+    </pre>
+  </div>
+</div>
+
+<div class="section">
+  <h3>What Changes Per Entity</h3>
+
+  <div class="pros-cons">
+    <div class="pros">
+      <h4>Template (was Stream)</h4>
+      <ul>
+        <li>Remove isStarter (employee concept)</li>
+        <li>groupId becomes optional</li>
+        <li>Same step types: task, meeting, content, approval, form, automated</li>
+      </ul>
+    </div>
+    <div class="cons">
+      <h4>Engagement (was Path)</h4>
+      <ul>
+        <li>Remove: name/email/jobTitle/userId (hire fields)</li>
+        <li>Add: clientId FK, description</li>
+        <li>name → engagement name ("Acme Corp Onboarding")</li>
+        <li>startDate → implementation kickoff date</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pros-cons" style="margin-top:16px">
+    <div class="pros">
+      <h4>Client (new entity)</h4>
+      <ul>
+        <li>Company name, contact name, contact email</li>
+        <li>Links to engagements (one client, many engagements)</li>
+        <li>Client users log in to see their portal</li>
+      </ul>
+    </div>
+    <div class="cons">
+      <h4>Roles</h4>
+      <ul>
+        <li>Admin → full org access (was hr_admin)</li>
+        <li>Member → own engagements + tasks</li>
+        <li>Client → portal-only, sees own engagement</li>
+      </ul>
+    </div>
+  </div>
+</div>
